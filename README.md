@@ -6,7 +6,7 @@ A full-screen letterboard for iPad. The person touches one letter at a time. The
 
 On an iPad, open the address in Safari, then choose Share > Add to Home Screen. Once everything has loaded, it also works without internet.
 
-- `.` `?` `!` end a word at once. `123` opens the number board.
+- `.` `?` `!` end a word at once. `Space` ends it too, and says it even if the board does not know it. `123` opens the number board.
 - Board colors: touch `123`, then the colored circle. Dark blue, orange, green, plum, black and white; the choice is remembered.
 - What is spelled stays on the device. Only the spelling rhythm and unusual names are remembered, in that browser.
 - `index.html` holds the board and the word-ending detector, and `language.bin` its language model. `voice-*.mp3` hold the recorded words.
