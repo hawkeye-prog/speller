@@ -1,6 +1,6 @@
 /* Keeps the board and its voice on the device, so it works without internet after the first visit. */
-const VOICE='speller-voice-fb8d66ab3f',PAGE='speller-page';
-const FILES=['voice-00.mp3','voice-01.mp3','voice-02.mp3','voice-03.mp3','voice-04.mp3','voice-05.mp3','voice-06.mp3','voice-07.mp3','voice-08.mp3','voice-09.mp3','voice-10.mp3','voice-11.mp3','voice-12.mp3','voice-13.mp3','voice-14.mp3'];
+const VOICE='speller-voice-d6f1b58708',PAGE='speller-page';
+const FILES=['language.bin','voice-00.mp3','voice-01.mp3','voice-02.mp3','voice-03.mp3','voice-04.mp3','voice-05.mp3','voice-06.mp3','voice-07.mp3','voice-08.mp3','voice-09.mp3','voice-10.mp3','voice-11.mp3','voice-12.mp3','voice-13.mp3','voice-14.mp3'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(PAGE).then(c=>c.addAll(['./','icon.png','manifest.webmanifest'])))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('speller-')&&n!==VOICE&&n!==PAGE).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 async function voice(name){ /* recordings: from the device first */

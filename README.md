@@ -9,7 +9,7 @@ On an iPad, open the address in Safari, then choose Share > Add to Home Screen. 
 - `.` `?` `!` end a word at once. `123` opens the number board.
 - Board colors: touch `123`, then the colored circle. Dark blue, orange, green, plum, black and white; the choice is remembered.
 - What is spelled stays on the device. Only the spelling rhythm and unusual names are remembered, in that browser.
-- `index.html` holds the board, the word-ending detector and its language model. `voice-*.mp3` hold the recorded words.
+- `index.html` holds the board and the word-ending detector, and `language.bin` its language model. `voice-*.mp3` hold the recorded words.
 
 ## Credits
 
