@@ -36,6 +36,14 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:-8px}
 <body>
 <div id="wrap"><main id="board" aria-label="Letterboard"><button>A</button><button>B</button><button>C</button><button>D</button><button>E</button><button class="p">123</button><button>F</button><button>G</button><button>H</button><button>I</button><button>J</button><button class="p">?</button><button>K</button><button>L</button><button>M</button><button>N</button><button>O</button><button class="p">!</button><button>P</button><button>Q</button><button>R</button><button>S</button><button>T</button><button class="p">.</button><button>U</button><button>V</button><button>W</button><button>X</button><button>Y</button><button>Z</button></main></div>
 <script>
+/* only seen if the board fails to start: says why, so it can be fixed */
+window.onerror=function(m,f,l){var d=document.getElementById('oops');if(!d){d=document.createElement('div');d.id='oops';d.style.cssText='position:fixed;left:0;right:0;bottom:0;padding:10px 14px;background:#fff;color:#000;font:16px Arial;z-index:9';document.body.appendChild(d)}
+  var v=/OS (\d+[_\d]*)/.exec(navigator.userAgent)||/Version\/([\d.]+)/.exec(navigator.userAgent);d.textContent='The board could not start. Please send this line: '+m+' (line '+l+', '+(v?v[0].replace(/_/g,'.'):'unknown version')+')'};
+/* small stand-ins for what older iPads lack */
+if(!Array.prototype.flatMap)Object.defineProperty(Array.prototype,'flatMap',{configurable:true,writable:true,value:function(f){return [].concat.apply([],this.map(f))}});
+if(!Object.fromEntries)Object.fromEntries=function(e){var o={};Array.from(e).forEach(function(p){o[p[0]]=p[1]});return o};
+</script>
+<script>
 /* Word-ending detector. It hears one letter at a time, with no spaces, and works out when a word has been fully spelled.
    Evidence: a language model of everyday conversation (single words, pairs and triples) and the speller's own rhythm. */
 function makeDetector(buf,opt={}){
@@ -227,8 +235,9 @@ let ctx=null,out=null,queue=[],busy=false;
 const sound=()=>{ /* iPads allow sound only after a touch */
   if(!ctx){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
     const C=window.AudioContext||window.webkitAudioContext;if(!C)return;
-    ctx=new C({latencyHint:'interactive'});out=ctx.createGain();out.gain.value=.95;out.connect(ctx.destination)}
-  if(ctx.state!=='running')ctx.resume().then(pump,()=>{});
+    ctx=new C({latencyHint:'interactive'});out=ctx.createGain();out.gain.value=.95;out.connect(ctx.destination);
+    const n=ctx.createBufferSource();n.buffer=ctx.createBuffer(1,1,22050);n.connect(out);n.start(0);ctx.onstatechange=()=>pump()}
+  if(ctx.state!=='running'){const p=ctx.resume();if(p&&p.then)p.then(pump,()=>{})}
   try{if(!lock&&navigator.wakeLock)navigator.wakeLock.request('screen').then(l=>{lock=l;l.addEventListener('release',()=>lock=null)},()=>{})}catch(e){}
 };
 let lock=null;
@@ -319,19 +328,19 @@ function press(b){
   else if(/[\d.:$+−×÷=%]/.test(c))number(c);
 }
 /* a touch between keys counts for the nearest one; the bounce of an unsteady finger counts once */
-let was=null,at=-1e4,touched=-1e4;
+let was=null,at=-1e4,touched=-1e4,byHand=false;
 function key(x,y){let k=null,d=1e9;for(const b of board.querySelectorAll('button')){const r=b.getBoundingClientRect(),h=Math.max(r.left-x,0,x-r.right),v=Math.max(r.top-y,0,y-r.bottom),q=h*h+v*v;if(q<d){d=q;k=b}}return d<900?k:null}
-function touch(x,y){const b=key(x,y),t=now();touched=t;if(!b)return;if(b===was&&t-at<220){at=t;return}was=b;at=t;press(b)}
+function touch(x,y){const b=key(x,y),t=now();if(!b)return;touched=t;byHand=true;if(b===was&&t-at<220){at=t;return}was=b;at=t;press(b)}
 if(window.PointerEvent)document.addEventListener('pointerdown',e=>{if(!e.button)touch(e.clientX,e.clientY)});
-else document.addEventListener('touchstart',e=>{for(const f of e.changedTouches)touch(f.clientX,f.clientY)});
-for(const n of ['pointerup','touchend','click','keydown'])addEventListener(n,()=>{if(n==='pointerup'||n==='touchend')touched=now();sound()},true);
-board.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&now()-touched>700)press(b)}); /* Switch Control and VoiceOver */
+else document.addEventListener('touchstart',e=>{for(let i=0;i<e.changedTouches.length;i++)touch(e.changedTouches[i].clientX,e.changedTouches[i].clientY)});
+for(const n of ['pointerup','touchend','click','keydown'])addEventListener(n,sound,true);
+board.addEventListener('click',e=>{const b=e.target.closest('button');if(byHand&&now()-touched<5000){byHand=false;return}byHand=false;if(b)press(b)}); /* Switch Control and VoiceOver */
 addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey||e.repeat)return;const k=e.key;
   if(/^[a-z]$/i.test(k)){letter(k.toLowerCase(),now());const b=[...board.children].find(b=>b.textContent===k.toUpperCase());if(b){b.classList.add('hit');setTimeout(()=>b.classList.remove('hit'),200)}}
   else if(/^[?!.,]$/.test(k)||(k===' '||k==='Enter')&&e.target===document.body){flush();stop()}else if(/^[\d:$]$/.test(k))number(k)});
 for(const n of ['contextmenu','gesturestart','dblclick','selectstart'])document.addEventListener(n,e=>e.preventDefault());
 document.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ctx&&ctx.state!=='running')ctx.resume().then(pump,()=>{})});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ctx&&ctx.state!=='running')sound()});
 paint();draw();
 /* works without internet once everything has loaded */
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});allIn.then(()=>navigator.serviceWorker.ready).then(r=>r.active&&r.active.postMessage('keep'))}
