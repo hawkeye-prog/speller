@@ -98,7 +98,7 @@ function makeDetector(buf,opt={}){
       for(const h of H[s]){
         const base=h.s+B[s];
         for(let w=r[0];w<r[2];w++)out.push({s:base+Math.log(mass(w,w+1,h.t,h.u)+1e-12),t:h.u,u:w,i:n,back:h,w:W[w],a:s});
-        const f=r[2]===r[0]&&k.length>4&&h===H[s][0]?fix(k,h):null;
+        const f=r[2]===r[0]&&k.length>2&&h===H[s][0]?fix(k,h):null;
         if(f)out.push({s:base+Math.log(SLIP*f[1]+1e-14),t:h.u,u:f[0],i:n,back:h,w:W[f[0]],a:s,slip:true});
         if(r[2]===r[0]&&k.length>2){const um=mine.size?user(k,true):0;out.push({s:base+Math.log(um*.02+odd(k,true))-(um?0:4*spoken.filter(x=>x.b>s&&x.b<n).length),t:-1,u:-1,i:n,back:h,w:k,a:s,odd:!um})}
       }
@@ -111,7 +111,7 @@ function makeDetector(buf,opt={}){
     const n=L.length,c=[];let top=-1e9;
     for(let s=Math.max(0,n-22);s<n;s++)for(const h of H[s]||[]){
       const k=L.slice(s,n),r=span(k);let m=r[1]>r[0]?mass(r[0],r[1],h.t,h.u):0,sl=0;
-      if(!m&&k.length>4&&h===H[s][0]){const f=fix(k,h);if(f)m+=sl=SLIP*f[1]}
+      if(!m&&k.length>2&&h===H[s][0]){const f=fix(k,h);if(f)m+=sl=SLIP*f[1]}
       if(mine.size)m+=.02*user(k,false);
       const o=odd(k,false),v=h.s+B[s]+Math.log(m+o);
       if(v>top)top=v;c.push({v,s,h,k,r,m,o,sl});
@@ -186,10 +186,11 @@ function makeDetector(buf,opt={}){
   mine.total=[...mine.values()].reduce((a,b)=>a+b,0);
   const pos=c=>{const i=c.charCodeAt(0)-97;return i===25?[5,4]:[i%5,i/5|0]};
   function fix(k,h){ /* one slipped letter in a longer word, and only when one real word clearly fits */
-    if(k.length<5)return null;const c=new Map(),AZ='abcdefghijklmnopqrstuvwxyz';
+    if(k.length<3)return null;const twin=k.length<5,c=new Map() /* short words: only a double letter touched once */,AZ='abcdefghijklmnopqrstuvwxyz';
     const add=(s,w)=>{const r=span(s);for(let i=r[0];i<r[2];i++)c.set(i,Math.max(c.get(i)||0,w*mass(i,i+1,h.t,h.u)))};
     for(let i=0;i<k.length;i++){ /* never adds an ending: nothing is completed for the speller */
       const a=k.slice(0,i),b=k.slice(i);
+      if(twin){add(a+b[0]+b,1);continue}
       if(b.length>1)add(a+b.slice(1),.6);
       if(b.length>1)add(a+b[1]+b[0]+b.slice(2),1);
       for(const z of AZ){add(a+z+b,b[0]===z||a.slice(-1)===z?1:.5);if(b){const p=pos(z),q=pos(b[0]);add(a+z+b.slice(1),Math.abs(p[0]-q[0])+Math.abs(p[1]-q[1])<=1?1:.15)}}
