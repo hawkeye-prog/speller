@@ -15,5 +15,5 @@ self.addEventListener('fetch',e=>{
   if(FILES.includes(name)){e.respondWith(voice(name));return}
   /* the page: newest when online, saved copy when not */
   const key=e.request.mode==='navigate'?'./':e.request;
-  e.respondWith(fetch(e.request).then(async r=>{if(r.ok){const k=r.clone();(await caches.open(PAGE)).put(key,k)}return r}).catch(()=>caches.match(key)));
+  e.respondWith(fetch(e.request.mode==='navigate'?new Request(u.href,{cache:'no-cache'}):e.request).then(async r=>{if(r.ok){const k=r.clone();(await caches.open(PAGE)).put(key,k)}return r}).catch(()=>caches.match(key)));
 });
