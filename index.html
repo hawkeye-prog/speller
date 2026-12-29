@@ -118,7 +118,7 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
 };
 (function () {
     'use strict';
-    var e_1, _a, e_2, _b;
+    var e_1, _a, e_2, _b, e_3, _c;
     var _this = this;
     /* Word-ending detector. It hears one letter at a time, with no spaces, and works out when a word has been fully spelled.
        Evidence: a language model of everyday conversation (single words, pairs and triples) and the speller's own rhythm. */
@@ -264,7 +264,7 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
         var Q = function (x) { var t = 1 / (1 + .3275911 * Math.abs(x) / 1.41421356), y = x / 1.41421356, e = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - .284496736) * t + .254829592) * t * Math.exp(-y * y); return .5 * (1 - (x < 0 ? -e : e)); };
         var Sw = function (t) { return Q((Math.log(t) - S.mu) / S.sg) + 1e-5; }, Sb = function (t) { return Q((Math.log(t) - S.mu - S.ds) / S.sgb) * .9 + .1; };
         var user = function (s, exact) {
-            var e_3, _a;
+            var e_4, _a;
             var m = 0;
             try {
                 for (var mine_1 = __values(mine), mine_1_1 = mine_1.next(); !mine_1_1.done; mine_1_1 = mine_1.next()) {
@@ -276,25 +276,25 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
                         m += c;
                 }
             }
-            catch (e_3_1) { e_3 = { error: e_3_1 }; }
+            catch (e_4_1) { e_4 = { error: e_4_1 }; }
             finally {
                 try {
                     if (mine_1_1 && !mine_1_1.done && (_a = mine_1.return)) _a.call(mine_1);
                 }
-                finally { if (e_3) throw e_3.error; }
+                finally { if (e_4) throw e_4.error; }
             }
             return m / (mine.total || 1);
         };
         function extend() {
-            var e_4, _a;
+            var e_5, _a;
             var n = L.length, out = [];
             var _loop_1 = function (s) {
-                var e_5, _b;
+                var e_6, _b;
                 if (!H[s] || !H[s].length)
                     return "continue";
                 var k = L.slice(s, n), r = span(k);
                 try {
-                    for (var _c = (e_5 = void 0, __values(H[s])), _d = _c.next(); !_d.done; _d = _c.next()) {
+                    for (var _c = (e_6 = void 0, __values(H[s])), _d = _c.next(); !_d.done; _d = _c.next()) {
                         var h_1 = _d.value;
                         var base = h_1.s + B[s];
                         for (var w = r[0]; w < r[2]; w++)
@@ -308,12 +308,12 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
                         }
                     }
                 }
-                catch (e_5_1) { e_5 = { error: e_5_1 }; }
+                catch (e_6_1) { e_6 = { error: e_6_1 }; }
                 finally {
                     try {
                         if (_d && !_d.done && (_b = _c.return)) _b.call(_c);
                     }
-                    finally { if (e_5) throw e_5.error; }
+                    finally { if (e_6) throw e_6.error; }
                 }
             };
             for (var s = Math.max(0, n - 22); s < n; s++) {
@@ -333,22 +333,22 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
                         break;
                 }
             }
-            catch (e_4_1) { e_4 = { error: e_4_1 }; }
+            catch (e_5_1) { e_5 = { error: e_5_1 }; }
             finally {
                 try {
                     if (out_1_1 && !out_1_1.done && (_a = out_1.return)) _a.call(out_1);
                 }
-                finally { if (e_4) throw e_4.error; }
+                finally { if (e_5) throw e_5.error; }
             }
             H[n] = keep;
         }
         function open() {
-            var e_6, _a, e_7, _b, e_8, _c;
+            var e_7, _a, e_8, _b, e_9, _c;
             var n = L.length, c = [];
             var top = -1e9;
             for (var s = Math.max(0, n - 22); s < n; s++)
                 try {
-                    for (var _d = (e_6 = void 0, __values(H[s] || [])), _e = _d.next(); !_e.done; _e = _d.next()) {
+                    for (var _d = (e_7 = void 0, __values(H[s] || [])), _e = _d.next(); !_e.done; _e = _d.next()) {
                         var h_2 = _e.value;
                         var k = L.slice(s, n), r = span(k);
                         var m = r[1] > r[0] ? mass(r[0], r[1], h_2.t, h_2.u) : 0, sl = 0;
@@ -365,12 +365,12 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
                         c.push({ v: v, s: s, h: h_2, k: k, r: r, m: m, o: o, sl: sl });
                     }
                 }
-                catch (e_6_1) { e_6 = { error: e_6_1 }; }
+                catch (e_7_1) { e_7 = { error: e_7_1 }; }
                 finally {
                     try {
                         if (_e && !_e.done && (_a = _d.return)) _a.call(_d);
                     }
-                    finally { if (e_6) throw e_6.error; }
+                    finally { if (e_7) throw e_7.error; }
                 }
             var z = 0;
             try {
@@ -380,12 +380,12 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
                     z += x.p;
                 }
             }
-            catch (e_7_1) { e_7 = { error: e_7_1 }; }
+            catch (e_8_1) { e_8 = { error: e_8_1 }; }
             finally {
                 try {
                     if (c_1_1 && !c_1_1.done && (_b = c_1.return)) _b.call(c_1);
                 }
-                finally { if (e_7) throw e_7.error; }
+                finally { if (e_8) throw e_8.error; }
             }
             var best = null;
             var by = {};
@@ -398,12 +398,12 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
                         best = x;
                 }
             }
-            catch (e_8_1) { e_8 = { error: e_8_1 }; }
+            catch (e_9_1) { e_9 = { error: e_9_1 }; }
             finally {
                 try {
                     if (c_2_1 && !c_2_1.done && (_c = c_2.return)) _c.call(c_2);
                 }
-                finally { if (e_8) throw e_8.error; }
+                finally { if (e_9) throw e_9.error; }
             }
             return { c: c, best: best, post: by[best.s] };
         }
@@ -446,7 +446,7 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
             mine: mine,
             get letters() { return L; },
             letter: function (c, t) {
-                var e_9, _a;
+                var e_10, _a;
                 var says = [];
                 if (last != null && L.length) {
                     var g = Math.max(60, t - last), z = (Math.log(g) - S.mu);
@@ -481,18 +481,18 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
                                 says.push(s);
                         }
                     }
-                    catch (e_9_1) { e_9 = { error: e_9_1 }; }
+                    catch (e_10_1) { e_10 = { error: e_10_1 }; }
                     finally {
                         try {
                             if (_c && !_c.done && (_a = _b.return)) _a.call(_b);
                         }
-                        finally { if (e_9) throw e_9.error; }
+                        finally { if (e_10) throw e_10.error; }
                     }
                 api.plan(o, t);
                 return says;
             },
             plan: function (o, t) {
-                var e_10, _a;
+                var e_11, _a;
                 end = null;
                 var n = L.length;
                 var whole = 0, all = 0, pick = null, ps = 0;
@@ -508,12 +508,12 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
                         }
                     }
                 }
-                catch (e_10_1) { e_10 = { error: e_10_1 }; }
+                catch (e_11_1) { e_11 = { error: e_11_1 }; }
                 finally {
                     try {
                         if (_c && !_c.done && (_a = _b.return)) _a.call(_b);
                     }
-                    finally { if (e_10) throw e_10.error; }
+                    finally { if (e_11) throw e_11.error; }
                 }
                 var P = Math.min(.9995, whole / all);
                 api.p = P;
@@ -537,7 +537,7 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
             },
             get deadline() { return end ? end.t : Infinity; },
             fire: function () {
-                var e_11, _a;
+                var e_12, _a;
                 if (!end)
                     return [];
                 var odd = end.odd;
@@ -555,17 +555,17 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
                             says.push(s);
                     }
                 }
-                catch (e_11_1) { e_11 = { error: e_11_1 }; }
+                catch (e_12_1) { e_12 = { error: e_12_1 }; }
                 finally {
                     try {
                         if (_c && !_c.done && (_a = _b.return)) _a.call(_b);
                     }
-                    finally { if (e_11) throw e_11.error; }
+                    finally { if (e_12) throw e_12.error; }
                 }
                 return says;
             },
             finish: function () {
-                var e_12, _a;
+                var e_13, _a;
                 var n = L.length, out = [];
                 if (!n)
                     return out;
@@ -582,12 +582,12 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
                             out.push(s);
                     }
                 }
-                catch (e_12_1) { e_12 = { error: e_12_1 }; }
+                catch (e_13_1) { e_13 = { error: e_13_1 }; }
                 finally {
                     try {
                         if (_c && !_c.done && (_a = _b.return)) _a.call(_b);
                     }
-                    finally { if (e_12) throw e_12.error; }
+                    finally { if (e_13) throw e_13.error; }
                 }
                 if (h.odd)
                     reset({ s: 0, t: -1, u: -1, i: 0, back: null, w: '' });
@@ -595,7 +595,7 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
             },
             stop: function () { var f = api.finish(); reset(); return f; },
             learn: function (w) {
-                var e_13, _a;
+                var e_14, _a;
                 mine.set(w, (mine.get(w) || 0) + 1);
                 mine.total = (mine.total || 0) + 1;
                 if (mine.size > 400) {
@@ -609,12 +609,12 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
                             }
                         }
                     }
-                    catch (e_13_1) { e_13 = { error: e_13_1 }; }
+                    catch (e_14_1) { e_14 = { error: e_14_1 }; }
                     finally {
                         try {
                             if (mine_2_1 && !mine_2_1.done && (_a = mine_2.return)) _a.call(mine_2);
                         }
-                        finally { if (e_13) throw e_13.error; }
+                        finally { if (e_14) throw e_14.error; }
                     }
                     mine.delete(a);
                 }
@@ -623,16 +623,18 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
         mine.total = __spreadArray([], __read(mine.values()), false).reduce(function (a, b) { return a + b; }, 0);
         var pos = function (c) { var i = c.charCodeAt(0) - 97; return i === 25 ? [5, 4] : [i % 5, i / 5 | 0]; };
         function fix(k, h) {
-            var e_14, _a, e_15, _b;
+            var e_15, _a, e_16, _b;
             if (k.length < 3)
                 return null;
-            var twin = k.length < 5, c = new Map() /* short words: only a double letter touched once */, AZ = 'abcdefghijklmnopqrstuvwxyz';
+            var twin = k.length < 5, c = new Map() /* short words: only a letter touched once in place of twice, or the reverse */, AZ = 'abcdefghijklmnopqrstuvwxyz';
             var add = function (s, w) { var r = span(s); for (var i = r[0]; i < r[2]; i++)
                 c.set(i, Math.max(c.get(i) || 0, w * mass(i, i + 1, h.t, h.u))); };
             for (var i = 0; i < k.length; i++) { /* never adds an ending: nothing is completed for the speller */
                 var a = k.slice(0, i), b = k.slice(i);
                 if (twin) {
                     add(a + b[0] + b, 1);
+                    if (b[0] === b[1])
+                        add(a + b.slice(1), 1);
                     continue;
                 }
                 if (b.length > 1)
@@ -640,7 +642,7 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
                 if (b.length > 1)
                     add(a + b[1] + b[0] + b.slice(2), 1);
                 try {
-                    for (var AZ_1 = (e_14 = void 0, __values(AZ)), AZ_1_1 = AZ_1.next(); !AZ_1_1.done; AZ_1_1 = AZ_1.next()) {
+                    for (var AZ_1 = (e_15 = void 0, __values(AZ)), AZ_1_1 = AZ_1.next(); !AZ_1_1.done; AZ_1_1 = AZ_1.next()) {
                         var z = AZ_1_1.value;
                         add(a + z + b, b[0] === z || a.slice(-1) === z ? 1 : .5);
                         if (b) {
@@ -649,12 +651,12 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
                         }
                     }
                 }
-                catch (e_14_1) { e_14 = { error: e_14_1 }; }
+                catch (e_15_1) { e_15 = { error: e_15_1 }; }
                 finally {
                     try {
                         if (AZ_1_1 && !AZ_1_1.done && (_a = AZ_1.return)) _a.call(AZ_1);
                     }
-                    finally { if (e_14) throw e_14.error; }
+                    finally { if (e_15) throw e_15.error; }
                 }
             }
             var t = 0, m = 0, w = 0;
@@ -668,12 +670,12 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
                     }
                 }
             }
-            catch (e_15_1) { e_15 = { error: e_15_1 }; }
+            catch (e_16_1) { e_16 = { error: e_16_1 }; }
             finally {
                 try {
                     if (c_3_1 && !c_3_1.done && (_b = c_3.return)) _b.call(c_3);
                 }
-                finally { if (e_15) throw e_15.error; }
+                finally { if (e_16) throw e_16.error; }
             }
             return m > .8 * t && m > (k.length > 6 ? 2e-7 : 3e-6) ? [w, m] : null;
         }
@@ -767,7 +769,7 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
         w.split(' ').forEach(function (x, i) { clip.set(x, [p, o, l[i]]); o += l[i]; });
     });
     var getPack = function (p) { return pack[p] || (pack[p] = data('voice-' + String(p).padStart(2, '0') + '.mp3').catch(function (e) { pack[p] = null; throw e; })); };
-    var allIn = (function () { return __awaiter(_this, void 0, void 0, function () { var p, e_16; return __generator(this, function (_a) {
+    var allIn = (function () { return __awaiter(_this, void 0, void 0, function () { var p, e_17; return __generator(this, function (_a) {
         switch (_a.label) {
             case 0:
                 p = 0;
@@ -782,7 +784,7 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
                 _a.sent();
                 return [3 /*break*/, 5];
             case 4:
-                e_16 = _a.sent();
+                e_17 = _a.sent();
                 return [3 /*break*/, 5];
             case 5:
                 p++;
@@ -791,7 +793,18 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
         }
     }); }); })();
     var ctx = null, out = null, queue = [], busy = false;
+    var voiced = false;
     var sound = function () {
+        if (!voiced && window.speechSynthesis) {
+            voiced = true;
+            try {
+                var u = new SpeechSynthesisUtterance(' ');
+                u.volume = 0;
+                speechSynthesis.speak(u);
+                device.first = u;
+            }
+            catch (e) { }
+        }
         if (!ctx) {
             try {
                 if (navigator.audioSession)
@@ -868,7 +881,8 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
             u.pitch = 1.05;
             u.volume = .9;
             device.keep = u;
-            var t = setTimeout(done, 4000);
+            var t = setTimeout(done, 1500);
+            u.onstart = function () { clearTimeout(t); t = setTimeout(done, 4000); };
             u.onend = u.onerror = function () { clearTimeout(t); done(); };
             s.resume();
             s.speak(u);
@@ -884,7 +898,7 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
                             return [2 /*return*/];
                         busy = true;
                         _loop_3 = function () {
-                            var q, a, e_17;
+                            var q, a, e_18;
                             return __generator(this, function (_b) {
                                 switch (_b.label) {
                                     case 0:
@@ -899,7 +913,7 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
                                         a = _b.sent();
                                         return [3 /*break*/, 4];
                                     case 3:
-                                        e_17 = _b.sent();
+                                        e_18 = _b.sent();
                                         return [3 /*break*/, 4];
                                     case 4:
                                         if (!a) return [3 /*break*/, 6];
@@ -934,7 +948,7 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
     var det = null, early = [], timer = 0;
     var now = function () { return performance.now(); };
     function told(list) {
-        var e_18, _a;
+        var e_19, _a;
         var _loop_4 = function (s) {
             if (s.redo)
                 queue = queue.filter(function (q) { return !q.at || q.at.b <= s.a || q.at.a >= s.b; }); /* not yet spoken and now known to be wrong */
@@ -948,12 +962,12 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
                 _loop_4(s);
             }
         }
-        catch (e_18_1) { e_18 = { error: e_18_1 }; }
+        catch (e_19_1) { e_19 = { error: e_19_1 }; }
         finally {
             try {
                 if (list_1_1 && !list_1_1.done && (_a = list_1.return)) _a.call(list_1);
             }
-            finally { if (e_18) throw e_18.error; }
+            finally { if (e_19) throw e_19.error; }
         }
         mem.mu = det.S.mu;
         mem.mine = Object.fromEntries(det.mine);
@@ -974,7 +988,7 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
         return;
     } told(det.stop()); wait(); }
     data('language.bin').then(function (b) {
-        var e_19, _a;
+        var e_20, _a;
         det = makeDetector(b, { mu: mem.mu || undefined, mine: mem.mine });
         try {
             for (var _b = __values(early.splice(0)), _c = _b.next(); !_c.done; _c = _b.next()) {
@@ -982,12 +996,12 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
                 c === '.' ? told(det.stop()) : told(det.letter(c, t));
             }
         }
-        catch (e_19_1) { e_19 = { error: e_19_1 }; }
+        catch (e_20_1) { e_20 = { error: e_20_1 }; }
         finally {
             try {
                 if (_c && !_c.done && (_a = _b.return)) _a.call(_b);
             }
-            finally { if (e_19) throw e_19.error; }
+            finally { if (e_20) throw e_20.error; }
         }
         wait();
     });
@@ -1050,7 +1064,7 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
     function paint() { vars(document.documentElement, LOOK[look]); document.querySelector('meta[name=theme-color]').content = LOOK[look][1]; }
     var NAME = { '?': 'Question mark', '!': 'Exclamation mark', '.': 'Full stop', '123': 'Numbers', 'ABC': 'Letters', '−': 'Minus', '×': 'Times', '÷': 'Divided by' };
     var show = function (list) {
-        var e_20, _a;
+        var e_21, _a;
         board.textContent = '';
         try {
             for (var list_2 = __values(list), list_2_1 = list_2.next(); !list_2_1.done; list_2_1 = list_2.next()) {
@@ -1058,12 +1072,12 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
                 board.appendChild(b);
             }
         }
-        catch (e_20_1) { e_20 = { error: e_20_1 }; }
+        catch (e_21_1) { e_21 = { error: e_21_1 }; }
         finally {
             try {
                 if (list_2_1 && !list_2_1.done && (_a = list_2.return)) _a.call(list_2);
             }
-            finally { if (e_20) throw e_20.error; }
+            finally { if (e_21) throw e_21.error; }
         }
     };
     function draw() {
@@ -1121,9 +1135,9 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
             number(c);
     }
     /* a touch between keys counts for the nearest one; the bounce of an unsteady finger counts once */
-    var was = null, at = -1e4, touched = -1e4, byHand = false;
+    var was = null, at = -1e4, touched = -1e4, works = false;
     function key(x, y) {
-        var e_21, _a;
+        var e_22, _a;
         var k = null, d = 1e9;
         try {
             for (var _b = __values(board.querySelectorAll('button')), _c = _b.next(); !_c.done; _c = _b.next()) {
@@ -1135,17 +1149,17 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
                 }
             }
         }
-        catch (e_21_1) { e_21 = { error: e_21_1 }; }
+        catch (e_22_1) { e_22 = { error: e_22_1 }; }
         finally {
             try {
                 if (_c && !_c.done && (_a = _b.return)) _a.call(_b);
             }
-            finally { if (e_21) throw e_21.error; }
+            finally { if (e_22) throw e_22.error; }
         }
         return d < 900 ? k : null;
     }
     function touch(x, y) { var b = key(x, y), t = now(); if (!b)
-        return; touched = t; byHand = true; if (b === was && t - at < 220) {
+        return; touched = t; works = true; if (b === was && t - at < 220) {
         at = t;
         return;
     } was = b; at = t; press(b); }
@@ -1156,23 +1170,34 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
         document.addEventListener('touchstart', function (e) { for (var i = 0; i < e.changedTouches.length; i++)
             touch(e.changedTouches[i].clientX, e.changedTouches[i].clientY); });
     try {
-        for (var _c = __values(['pointerup', 'touchend', 'click', 'keydown']), _d = _c.next(); !_d.done; _d = _c.next()) {
-            var n = _d.value;
+        for (var _d = __values(['pointerup', 'touchend', 'click', 'keydown']), _e = _d.next(); !_e.done; _e = _d.next()) {
+            var n = _e.value;
             addEventListener(n, sound, true);
         }
     }
     catch (e_1_1) { e_1 = { error: e_1_1 }; }
     finally {
         try {
-            if (_d && !_d.done && (_a = _c.return)) _a.call(_c);
+            if (_e && !_e.done && (_a = _d.return)) _a.call(_d);
         }
         finally { if (e_1) throw e_1.error; }
     }
-    board.addEventListener('click', function (e) { var b = e.target.closest('button'); if (byHand && now() - touched < 5000) {
-        byHand = false;
-        return;
-    } byHand = false; if (b)
-        press(b); }); /* Switch Control and VoiceOver */
+    board.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b && now() - touched > 1200)
+        press(b); });
+    try {
+        for (var _f = __values(['pointerup', 'touchend']), _g = _f.next(); !_g.done; _g = _f.next()) {
+            var n = _g.value;
+            addEventListener(n, function () { if (works)
+                touched = now(); }, true);
+        } /* Switch Control and VoiceOver */
+    }
+    catch (e_2_1) { e_2 = { error: e_2_1 }; }
+    finally {
+        try {
+            if (_g && !_g.done && (_b = _f.return)) _b.call(_f);
+        }
+        finally { if (e_2) throw e_2.error; }
+    }
     addEventListener('keydown', function (e) {
         if (e.metaKey || e.ctrlKey || e.altKey || e.repeat)
             return;
@@ -1193,17 +1218,17 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
             number(k);
     });
     try {
-        for (var _e = __values(['contextmenu', 'gesturestart', 'dblclick', 'selectstart']), _f = _e.next(); !_f.done; _f = _e.next()) {
-            var n = _f.value;
+        for (var _h = __values(['contextmenu', 'gesturestart', 'dblclick', 'selectstart']), _j = _h.next(); !_j.done; _j = _h.next()) {
+            var n = _j.value;
             document.addEventListener(n, function (e) { return e.preventDefault(); });
         }
     }
-    catch (e_2_1) { e_2 = { error: e_2_1 }; }
+    catch (e_3_1) { e_3 = { error: e_3_1 }; }
     finally {
         try {
-            if (_f && !_f.done && (_b = _e.return)) _b.call(_e);
+            if (_j && !_j.done && (_c = _h.return)) _c.call(_h);
         }
-        finally { if (e_2) throw e_2.error; }
+        finally { if (e_3) throw e_3.error; }
     }
     document.addEventListener('touchmove', function (e) { return e.preventDefault(); }, { passive: false });
     document.addEventListener('visibilitychange', function () { if (!document.hidden && ctx && ctx.state !== 'running')
